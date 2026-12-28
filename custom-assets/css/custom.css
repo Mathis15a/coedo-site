@@ -217,9 +217,15 @@
     background: url('../soulignement.svg') no-repeat center/contain;
 }
 
+.clients-section .clients-logos a {
+    text-decoration: none;
+}
+
 .clients-section .clients-logos img {
     max-width: 300px;
     /* Taille maximale des logos */
+    vertical-align: middle;
+    /* Aligne les logos de hauteurs différentes */
     margin: 0 3rem;
     /* Espacement entre les logos */
     transition: transform 0.3s ease;
@@ -254,25 +260,22 @@
         border-top-right-radius: 20px;
     }
 
-    /* Carrousel pour les logos */
+    /* Deux logos par ligne */
     .clients-section .clients-logos {
         display: flex;
-        overflow-x: auto;
-        /* Permet le défilement horizontal */
-        scroll-snap-type: x mandatory;
-        /* Active le scroll snapping */
-        -webkit-overflow-scrolling: touch;
-        /* Pour un défilement fluide sur iOS */
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
         gap: 1rem;
         padding: 0 1rem;
         /* Ajoute un padding pour le confort */
     }
 
+    .clients-section .clients-logos a {
+        flex: 0 0 calc(50% - 0.5rem);
+    }
+
     .clients-section .clients-logos img {
-        flex: 0 0 100%;
-        /* Chaque logo occupe 100% de la largeur du conteneur */
-        scroll-snap-align: center;
-        /* Centrage lors du scroll snapping */
         max-width: 100%;
         /* Annule la limite précédente */
         object-fit: contain;
