@@ -58,3 +58,8 @@ plugins:
 #   - vendor/ruby/
 
 permalink: /blog/:categories/:title/
+
+# Fichiers techniques à ne pas publier
+exclude:
+  - wrangler.jsonc
+  - Business.code-workspace

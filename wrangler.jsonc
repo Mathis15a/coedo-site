@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "coedo-site",
+  "compatibility_date": "2026-12-17",
+  "build": {
+    // L'UTF-8 est nécessaire : des noms de fichiers contiennent des accents.
+    "command": "LANG=C.UTF-8 LC_ALL=C.UTF-8 bundle exec jekyll build"
+  },
+  "assets": {
+    "directory": "./_site",
+    "not_found_handling": "404-page"
+  }
+}
