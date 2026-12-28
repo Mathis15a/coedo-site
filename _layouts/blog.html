@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <!-- 1. Balises techniques ESSENTIELLES -->
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 2. Titre -->
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+
+  <!-- 3. Métadonnées de base -->
+  <meta name="description"
+    content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta name="keywords"
+    content="SEO, référencement naturel, création site web, marketing digital, CRM, solutions e-commerce, relation client">
+  <meta name="author" content="Coedo">
+  <meta name="robots" content="index, follow">
+
+  <!-- 4. Géolocalisation & langue -->
+  <meta name="language" content="fr">
+  <meta name="geo.region" content="FR">
+  <meta name="geo.placename" content="Aix-en-Provence, France">
+  <meta name="geo.position" content="43.5297;5.4474">
+  <meta name="geo.region" content="FR-PAC">
+  <meta name="ICBM" content="43.5297, 5.4474">
+
+  <!-- 5. Open Graph (Facebook/LinkedIn) -->
+  <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+  <meta property="og:description"
+    content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
+  <meta name="image" property="og:image" content="https://www.coedo.fr/custom-assets/Logo-Coedo-base-bleu.webp">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- 7. Balises techniques complémentaires -->
+  <meta name="theme-color" content="#043873">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+  <!-- 8. Préchargement des polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- 9. Ressources externes -->
+  <!-- Google Fonts -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" as="style"
+    onload="this.rel='stylesheet'">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- 10. Feuilles de style personnalisées -->
+  <link rel="stylesheet" href="{{ site.baseurl }}/custom-assets/css/blog.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/custom-assets/css/header.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/custom-assets/css/footer.css">
+  <!-- <link rel="stylesheet" href="/assets/main.css"> -->
+  <link rel="preload" fetchpriority="high" as="image" href="{{ site.baseurl }}/custom-assets/waves.webp"
+    type="image/webp">
+
+  <!-- 11. Favicon (format moderne recommandé) AJOUTER UN FAVICON QUAND LOGO PRET -->
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/custom-assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ site.baseurl }}/custom-assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ site.baseurl }}/custom-assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ site.baseurl }}/custom-assets/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="{{ site.baseurl }}/custom-assets/android-chrome-512x512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ site.baseurl }}/custom-assets/apple-touch-icon.png">
+  <link rel="manifest" href="{{ site.baseurl }}/custom-assets/site.webmanifest">
+  <meta name="theme-color" content="#043873">
+  <link rel="mask-icon" href="{{ site.baseurl }}/custom-assets/Safari pinned tab.svg" color="#043873">
+
+  <!-- 13. Chargement waves  -->
+  <link rel="preload" fetchpriority="high" href="{{ site.baseurl }}/custom-assets/waves.webp" as="image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- 14. Chargement axeptio -->
+  <script>
+    window.axeptioSettings = {
+      clientId: "67d2a2b55a090317ad0bd68b",
+      cookiesVersion: "coedo-fr-EU",
+      googleConsentMode: {
+        default: {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          wait_for_update: 500
+        }
+      }
+    };
+
+    (function (d, s) {
+      var t = d.getElementsByTagName(s)[0], e = d.createElement(s);
+      e.async = true; e.src = "//static.axept.io/sdk.js";
+      t.parentNode.insertBefore(e, t);
+    })(document, "script");
+  </script>
+  <!--Fin axceptio  -->
+
+  <!--Début Hotjar  -->
+  <script>
+    (function (c, s, q, u, a, r, e) {
+      c.hj = c.hj || function () { (c.hj.q = c.hj.q || []).push(arguments) };
+      c._hjSettings = { hjid: a };
+      r = s.getElementsByTagName('head')[0];
+      e = s.createElement('script');
+      e.async = true;
+      e.src = q + c._hjSettings.hjid + u;
+      r.appendChild(e);
+    })(window, document, 'https://static.hj.contentsquare.net/c/csq-', '.js', 5338409);
+  </script>
+  <!--Hotjar fin  -->
+</head>
+
+
+<body style="background-color: #ffffff; margin: 0; padding: 0;">
+
+  {% include header.html %}
+
+
+  <main class="page-content" aria-label="Content">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+</body>
+
+</html>

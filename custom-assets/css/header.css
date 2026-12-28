@@ -1,0 +1,112 @@
+/* Navbar Fixe */
+.navbar-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 99999;
+    background-color: #043873;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-fixed.scrolled {
+    background-color: rgba(4, 56, 115, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 10px 0;
+}
+
+.navbar .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: var(--font-size-base);
+    color: white !important;
+    /* Le texte reste blanc */
+    text-decoration: none;
+    /* Pas de soulignement par défaut */
+    padding: 10px;
+    /* Maintient un espacement confortable autour des textes */
+    display: inline-flex;
+    /* Permet un alignement interne flexible */
+    align-items: center;
+    /* Aligne verticalement le texte */
+    justify-content: center;
+    /* Centre le texte horizontalement */
+    position: relative;
+    /* Nécessaire pour le positionnement du soulignement */
+    overflow: hidden;
+    /* Assure que les éléments internes ne débordent pas */
+    transition: color 0.3s ease;
+    /* Animation fluide */
+    line-height: var(--line-height-base);
+}
+
+/* Soulignement limité au texte */
+.navbar .link-btn::after {
+    content: '';
+    /* Ajoute un élément après le texte */
+    display: block;
+    /* Affiche le soulignement comme un bloc */
+    position: absolute;
+    /* Positionné par rapport au texte */
+    bottom: 0;
+    /* Aligne le soulignement en bas du texte */
+    left: 0;
+    /* Commence exactement à gauche du texte */
+    width: 0;
+    /* Largeur initiale, n'inclut pas le padding */
+    height: 2px;
+    /* Épaisseur du trait */
+    background-color: #4F9CF9;
+    /* Couleur du soulignement */
+    transition: width 0.3s ease;
+    /* Animation fluide pour le soulignement */
+    z-index: 1;
+    /* Assure que le soulignement est visible */
+}
+
+/* Animation au survol */
+.navbar .link-btn:hover::after {
+    width: 100%;
+    /* Le trait s'étend uniquement sur la largeur du texte */
+}
+
+/* Conserve la couleur du texte au survol */
+.navbar .link-btn:hover {
+    color: white !important;
+    /* Pas de changement de couleur */
+}
+
+/* Bouton spécial pour "Prendre rendez-vous" */
+.navbar .special-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: var(--font-size-base);
+    background-color: white;
+    border-radius: 8px;
+    color: #043873 !important;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    line-height: var(--line-height-base);
+}
+
+.navbar .special-btn:hover {
+    background-color: #4F9CF9;
+    color: white !important;
+    transform: scale(1.05);
+}
+
+/* Style du menu burger */
+.navbar-toggler {
+    border-color: white;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}

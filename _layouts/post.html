@@ -1,0 +1,241 @@
+---
+layout: blog
+---
+<div class="post-navigation">
+    <a href="{{ site.baseurl }}/blog/" class="back-button">← Retour aux articles</a>
+</div>
+
+<div class="post-container">
+    <aside class="post-toc">
+        <button class="toc-toggle" id="tocToggle">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+            Afficher le sommaire
+        </button>
+        <div class="toc-container" id="tocContainer">
+            <h3>Sommaire</h3>
+            <div class="toc-content" id="toc"></div>
+        </div>
+    </aside>
+
+    <article class="post">
+        <header class="post-header">
+            <div class="post-title-container">
+                <a href="{{ site.baseurl }}/blog/" class="back-button">Retour aux articles</a>
+                <h1 class="post-title">{{ page.title }}</h1>
+            </div>
+            <div class="post-meta">
+                <time datetime="{{ page.date | date_to_xmlschema }}">
+                    {{ page.date | date: "%d/%m/%Y" }}
+                </time>
+                {% if page.author %}
+                <span class="post-author">Par {{ page.author }}</span>
+                {% endif %}
+            </div>
+        </header>
+
+        <div class="post-content">
+            {{ content }}
+        </div>
+
+        <!-- CTA stratégique -->
+        <div class="post-cta">
+            <h3>Besoin d'un accompagnement personnalisé ?</h3>
+            <p>Découvrez comment nous pouvons vous aider à optimiser votre stratégie CRM et SEO</p>
+            <a href="{{ site.baseurl }}/#Formulaire" class="cta-button" target="_blank" rel="noopener noreferrer">Demander un audit gratuit</a>
+        </div>
+
+        <footer class="post-footer">
+            <div class="post-tags">
+                {% for tag in page.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+        </footer>
+    </article>
+</div>
+
+<!-- Bouton retour en haut -->
+<a href="#" class="back-to-top" id="backToTop" aria-label="Retour en haut de page">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle du sommaire en mobile
+    const tocToggle = document.getElementById('tocToggle');
+    const tocContainer = document.getElementById('tocContainer');
+    
+    tocToggle.addEventListener('click', function() {
+        tocContainer.classList.toggle('visible');
+        tocToggle.classList.toggle('active');
+        
+        // Changer le texte du bouton
+        if (tocToggle.classList.contains('active')) {
+            tocToggle.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+                Masquer le sommaire
+            `;
+        } else {
+            tocToggle.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+                Afficher le sommaire
+            `;
+        }
+    });
+
+    // Générer le sommaire avec ancres pour les sous-parties
+    const headings = document.querySelectorAll('.post-content h2, .post-content h3, .post-content h4');
+    const toc = document.getElementById('toc');
+    
+    if (headings.length > 0) {
+        const tocList = document.createElement('ul');
+        let currentH2Item = null;
+        let currentH2List = null;
+        let currentH3Item = null;
+        let currentH3List = null;
+        
+        headings.forEach(function(heading, index) {
+            // Ajouter un ID à chaque titre s'il n'en a pas déjà un
+            if (!heading.id) {
+                // Créer un ID basé sur le texte du titre (slugify)
+                const headingId = heading.textContent
+                    .toLowerCase()
+                    .replace(/[^\w\s-]/g, '') // Supprimer les caractères spéciaux
+                    .replace(/\s+/g, '-') // Remplacer les espaces par des tirets
+                    .replace(/--+/g, '-'); // Éviter les tirets multiples
+                
+                heading.id = headingId || 'heading-' + index;
+            }
+            
+            const link = document.createElement('a');
+            link.textContent = heading.textContent;
+            link.href = '#' + heading.id;
+            
+            // Structure hiérarchique du sommaire
+            if (heading.tagName.toLowerCase() === 'h2') {
+                // Titre principal (h2)
+                const listItem = document.createElement('li');
+                listItem.appendChild(link);
+                tocList.appendChild(listItem);
+                
+                // Créer une sous-liste pour les h3 qui suivent
+                currentH2Item = listItem;
+                currentH2List = document.createElement('ul');
+                currentH2List.classList.add('toc-sublist');
+                currentH2Item.appendChild(currentH2List);
+                
+                // Réinitialiser les références h3
+                currentH3Item = null;
+                currentH3List = null;
+            } else if (heading.tagName.toLowerCase() === 'h3') {
+                // Sous-titre (h3)
+                const listItem = document.createElement('li');
+                listItem.classList.add('toc-subsection');
+                listItem.appendChild(link);
+                
+                if (currentH2List) {
+                    currentH2List.appendChild(listItem);
+                    
+                    // Créer une sous-liste pour les h4 qui suivent
+                    currentH3Item = listItem;
+                    currentH3List = document.createElement('ul');
+                    currentH3List.classList.add('toc-subsublist');
+                    currentH3Item.appendChild(currentH3List);
+                } else {
+                    // Fallback si pas de h2 parent
+                    tocList.appendChild(listItem);
+                }
+            } else if (heading.tagName.toLowerCase() === 'h4') {
+                // Sous-sous-titre (h4)
+                const listItem = document.createElement('li');
+                listItem.classList.add('toc-subsubsection');
+                listItem.appendChild(link);
+                
+                if (currentH3List) {
+                    currentH3List.appendChild(listItem);
+                } else if (currentH2List) {
+                    // Fallback si pas de h3 parent
+                    currentH2List.appendChild(listItem);
+                } else {
+                    // Fallback si pas de h2/h3 parent
+                    tocList.appendChild(listItem);
+                }
+            }
+            
+            // Ajouter un gestionnaire d'événements pour le défilement fluide
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Fermer le sommaire en mobile après un clic
+                if (window.innerWidth <= 992) {
+                    tocContainer.classList.remove('visible');
+                    tocToggle.classList.remove('active');
+                    tocToggle.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                        Afficher le sommaire
+                    `;
+                }
+            });
+        });
+        
+        toc.appendChild(tocList);
+    } else {
+        toc.innerHTML = '<p>Aucune section disponible</p>';
+    }
+    
+    // Mettre en évidence la section active lors du défilement
+    window.addEventListener('scroll', function() {
+        const scrollPosition = window.scrollY;
+        
+        headings.forEach(function(heading) {
+            const section = heading.getBoundingClientRect();
+            const id = heading.id;
+            const tocItem = document.querySelector(`#toc a[href="#${id}"]`);
+            
+            if (tocItem) {
+                if (section.top <= 100 && section.bottom >= 100) {
+                    // Supprimer la classe active de tous les liens
+                    document.querySelectorAll('#toc a').forEach(function(item) {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Ajouter la classe active au lien actuel
+                    tocItem.classList.add('active');
+                }
+            }
+        });
+        
+        // Afficher/masquer le bouton de retour en haut
+        const backToTopButton = document.getElementById('backToTop');
+        if (scrollPosition > 300) {
+            backToTopButton.classList.add('visible');
+        } else {
+            backToTopButton.classList.remove('visible');
+        }
+    });
+    
+    // Gestionnaire d'événements pour le bouton de retour en haut
+    const backToTopButton = document.getElementById('backToTop');
+    backToTopButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+});
+</script> 

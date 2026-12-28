@@ -1,0 +1,40 @@
+/* ntfoun.css - Styles spécifiques à la page 404 */
+
+.page-404 {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    text-align: center;
+}
+
+.page-404 h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.page-404 p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.page-404 .btn {
+    margin-top: 1rem;
+    background-color: white;
+    color: #043873;
+    border: none;
+    padding: 0.5rem 2rem;
+    border-radius: 5px;
+    font-size: var(--font-size-lg);
+    text-align: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.page-404 .btn:hover {
+    transform: scale(1.1);
+    background-color: #4F9CF9;
+    color: white;
+}

@@ -1,0 +1,12 @@
+---
+layout: default
+permalink: /404.html
+custom_css: /custom-assets/css/ntfound.css
+---
+
+<div class="container page-404">
+  <h1>404</h1>
+  <p><strong>Oups ! La page que vous recherchez est introuvable.</strong></p>
+  <p>Désolé, la page demandée n'existe pas ou a été déplacée.</p>
+  <a href="{{ site.baseurl }}/" class="btn special-btn">Retour à l'accueil</a>
+</div>

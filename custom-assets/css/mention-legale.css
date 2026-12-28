@@ -1,0 +1,119 @@
+/* Variables CSS pour la typographie */
+:root {
+    --font-size-xs: 0.75rem;
+    /* 12px */
+    --font-size-sm: 0.875rem;
+    /* 14px */
+    --font-size-base: 1rem;
+    /* 16px */
+    --font-size-lg: 1.125rem;
+    /* 18px */
+    --font-size-xl: 1.25rem;
+    /* 20px */
+    --font-size-2xl: 1.5rem;
+    /* 24px */
+    --font-size-3xl: 2rem;
+    /* 32px */
+    --font-size-4xl: 3rem;
+    /* 48px */
+    --font-size-5xl: 4rem;
+    /* 64px */
+    --line-height-base: 1.6;
+    --line-height-tight: 1.2;
+}
+
+/* Section Mentions Légales */
+.mentions-legales {
+    background-color: #ffffff;
+    padding: 4rem 2rem;
+    margin-top: -50px;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    box-shadow: 0px -5px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.mentions-legales section {
+    margin-bottom: 3rem;
+}
+
+.mentions-legales h2 {
+    color: #043873;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.mentions-legales p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.mentions-legales strong {
+    color: #043873;
+}
+
+.mentions-legales a {
+    color: #4F9CF9;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.mentions-legales a:hover {
+    color: #043873;
+}
+
+/* Hero Section pour les mentions légales */
+.hero-mentions {
+    min-height: 40vh;
+    padding: 2rem 0;
+}
+
+.hero-mentions h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-mentions p {
+    font-size: 1.2rem;
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .mentions-legales {
+        margin-top: -20px;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        padding: 2rem 1rem;
+    }
+
+    .mentions-legales h2 {
+        font-size: 1.5rem;
+    }
+
+    .mentions-legales p {
+        font-size: 1rem;
+    }
+}
+
+/* Hero Section */
+
+.container-fluid .row .col-lg-6 {
+    width: 100%;
+    padding-bottom: 50px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #043873;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+}
