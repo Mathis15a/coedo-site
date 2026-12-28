@@ -60,7 +60,7 @@ custom_css: /custom-assets/css/custom.css
         <img src="{{ site.baseurl }}/custom-assets/tache-gauche.svg" alt="tache de fond" loading="lazy">
     </div>
     <div class="container">
-        <h2 class="section-title">Nos clients</h2>
+        <h2 class="section-title">Nos réalisations</h2>
         <!-- Balise span pour le soulignement -->
         <span class="underline"></span>
         <div class="clients-logos">
@@ -69,6 +69,9 @@ custom_css: /custom-assets/css/custom.css
             </a>
             <a href="https://www.aucmuaythaimma.fr/" target="_blank">
                 <img src="{{ site.baseurl }}/custom-assets/AUC.webp" alt="AUC Logo" loading="lazy">
+            </a>
+            <a href="https://rebornes.fr/" target="_blank">
+                <img src="{{ site.baseurl }}/custom-assets/ReBornes.webp" alt="ReBornes Logo" loading="lazy" />
             </a>
         </div>
     </div>
