@@ -5,298 +5,105 @@ permalink: /
 custom_css: /custom-assets/css/custom.css
 ---
 
-<!-- Hero Section -->
-<section class="hero" style="background-image: url('{{ site.baseurl }}/custom-assets/waves.webp'); overflow: hidden">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-lg-6">
-                <h1 class="fw-bold text-white">
-                    Boostez vos résultats grâce à <br>
-                    <span class="rotating-phrases">
-                        <span class="phrase-block">
-                            <span class="phrase">
-                                <span class="word">une</span>
-                                <span class="word">meilleure</span>
-                                <span class="word">visibilité</span>
-                            </span>
-                        </span>
-                        <span class="phrase-block">
-                            <span class="phrase">
-                                <span class="word">un</span>
-                                <span class="word">meilleur</span>
-                                <span class="word">référencement</span>
-                            </span>
-                        </span>
-                        <span class="phrase-block">
-                            <span class="phrase">
-                                <span class="word">une</span>
-                                <span class="word">meilleure</span>
-                                <span class="word">relation</span>
-                                <span class="word">client</span>
-                            </span>
-                        </span>
-                    </span>
-                </h1>
-                <p class="mt-4 text-white">
-                    Prenez une longueur d'avance sur vos concurrents avec nos solutions personnalisées.
-                </p>
-                <a class="btn" data-cal-link="mathis-digital/30min"
-                data-cal-namespace="30min" data-cal-config='{"layout":"month_view","theme":"auto"}'
-                aria-label="Ouvrir le calendrier de prise de rendez-vous" role="button" id="calButton">
-                    Prendre rendez-vous →
-                </a>
-
-            </div>
-        </div>
-
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Un site web qui vous amène <span class="brush">des clients<svg aria-hidden="true" viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M3 11C70 3 190 2 297 7C210 8 110 11 40 16" fill="none" stroke="#4F9CF9" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+      <p class="hero-lead">Création de sites, référencement et relation client pour les entreprises d’Aix‑en‑Provence et d’ailleurs.</p>
+      <div class="hero-actions">
+        <button type="button" class="cta cta-light" data-cal-link="mathis-digital/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","theme":"auto"}'>Réserver mon audit gratuit</button>
+        <a href="#realisations" class="cta cta-outline">Voir les réalisations</a>
+      </div>
     </div>
-</section>
-<!-- Section client -->
-<section class="clients-section" style="overflow: hidden;">
-    <div class="tache-droite">
-        <img src="{{ site.baseurl }}/custom-assets/tache-droite.svg" alt="tache de fond" loading="lazy">
-    </div>
-    <div class="tache-gauche">
-        <img src="{{ site.baseurl }}/custom-assets/tache-gauche.svg" alt="tache de fond" loading="lazy">
-    </div>
-    <div class="container">
-        <h2 class="section-title">Nos réalisations</h2>
-        <!-- Balise span pour le soulignement -->
-        <span class="underline"></span>
-        <div class="clients-logos">
-            <a href="https://www.instagram.com/lacalzoneria_aix/" target="_blank">
-                <img src="{{ site.baseurl }}/custom-assets/Calzoneria.webp" alt="Calzoneria Logo" loading="lazy">
-            </a>
-            <a href="https://www.aucmuaythaimma.fr/" target="_blank">
-                <img src="{{ site.baseurl }}/custom-assets/AUC.webp" alt="AUC Logo" loading="lazy">
-            </a>
-            <a href="https://rebornes.fr/" target="_blank">
-                <img src="{{ site.baseurl }}/custom-assets/ReBornes.webp" alt="ReBornes Logo" loading="lazy" />
-            </a>
-        </div>
-    </div>
-</section>
-<!-- Section site web-->
-<section class="site-web-section" style="overflow: hidden;">
-    <div class="container" id="Web">
-        <div class="site-web-content fade-in">
-            <h2 class="site-web-title">Site web</h2>
-            <img src="{{ site.baseurl }}/custom-assets/soulignement-ref.svg" alt="Élément graphique de soulignement"
-                class="underline-image-site" loading="lazy">
-            <p>
-                Un site web personnalisé est essentiel pour refléter votre marque et attirer vos clients. Que ce soit un
-                site vitrine, une landing page ou un e-commerce, nous concevons des solutions sur mesure avec un design
-                captivant, des performances techniques optimales et une UX irréprochable. Nous intégrons le SEO pour
-                maximiser votre visibilité sur Google et transformer vos visiteurs en clients.
-                <br>
-
-                <br><b>Notre expertise web en 6 étapes :</b>
-
-            <ul>
-                <li>Analyse de vos besoins</li>
-                <li>Design UX/UI moderne</li>
-                <li>Développement technique rapide</li>
-                <li>Optimisation SEO</li>
-                <li>Tests rigoureux</li>
-                <li>Lancement et suivi</li>
-            </ul>
-            </p>
-            <a href="#Formulaire" class="btn btn-primary">Je crée mon site web →</a>
-        </div>
-        <div class="site-web-image fade-in">
-            <img src="{{ site.baseurl }}/custom-assets/Processus-création-site-web.webp"
-                alt="Illustration des services de création de site web - Design, développement et optimisation"
-                loading="lazy">
-        </div>
-    </div>
+    <a class="hero-visual" href="https://rebornes.fr/" target="_blank" rel="noopener">
+      <img src="{{ site.baseurl }}/custom-assets/realisation-rebornes.webp" srcset="{{ site.baseurl }}/custom-assets/realisation-rebornes-800.webp 800w, {{ site.baseurl }}/custom-assets/realisation-rebornes.webp 1920w" sizes="(max-width: 900px) 92vw, 600px" width="1920" height="1200" fetchpriority="high" alt="Page d’accueil du site ReBornes, réalisé par Coedo">
+    </a>
+  </div>
 </section>
 
-<!-- Section relation client-->
-
-<section class="relation-client-section" style="overflow: hidden;">
-    <div class="container" id="CRM">
-        <div class="relation-client-image fade-in">
-            <img src="{{ site.baseurl }}/custom-assets/crm-explication.webp"
-                alt="Illustration des avantages d'un CRM - Gestion de la relation client et automatisation"
-                loading="lazy">
-        </div>
-        <div class="relation-client-content fade-in">
-            <h2 class="relation-client-title">Relation client</h2>
-            <span class="underline"></span>
-            <p>
-                Un CRM performant est essentiel pour centraliser vos données clients, automatiser vos processus et
-                améliorer votre communication. Nous vous accompagnons dans le choix et l'implémentation d'une solution
-                CRM personnalisée, optimisée pour booster votre productivité et accélérer la croissance de votre
-                entreprise.
-
-                <br><br><b>Nos atouts pour votre CRM :</b>
-            <ul>
-                <li>Centralisation des données clés</li>
-                <li>Automatisation des tâches</li>
-                <li>Amélioration de la satisfaction client</li>
-                <li>Suivi stratégique pour maximiser vos résultats</li>
-            </ul>
-            </p>
-            <a href="#Formulaire" class="btn btn-primary">J'optimise ma relation client →</a>
-        </div>
+<section class="section" id="realisations">
+  <div class="wrap">
+    <h2>Nos réalisations</h2>
+    <div class="works">
+      <a class="work" href="https://rebornes.fr/" target="_blank" rel="noopener">
+        <div class="work-frame"><img src="{{ site.baseurl }}/custom-assets/realisation-rebornes-800.webp" width="800" height="500" loading="lazy" alt=""></div>
+        <h3>ReBornes</h3>
+        <p>Site et simulateur d’aides, notre propre entreprise</p>
+      </a>
+      <a class="work" href="{{ site.baseurl }}{% for p in site.posts %}{% if p.url contains 'cas-client-AUC' %}{{ p.url | uri_escape }}{% endif %}{% endfor %}">
+        <div class="work-frame"><img src="{{ site.baseurl }}/custom-assets/realisation-auc-800.webp" width="800" height="500" loading="lazy" alt=""></div>
+        <h3>AUC Muay Thaï &amp; MMA</h3>
+        <p>Site web du club, <span class="work-more">lire l’étude de cas</span></p>
+      </a>
+      <a class="work" href="https://www.instagram.com/lacalzoneria_aix/" target="_blank" rel="noopener">
+        <div class="work-frame work-logo"><img src="{{ site.baseurl }}/custom-assets/Calzoneria.webp" width="290" height="290" loading="lazy" alt=""></div>
+        <h3>La Calzoneria</h3>
+        <p>Stratégie de communication et posts Instagram</p>
+      </a>
     </div>
+  </div>
 </section>
 
-
-<!-- Section Référencement -->
-<section class="referencement-section" style="overflow: hidden;" id="SEO">
-    <div class="container">
-        <div class="referencement-content fade-in">
-            <h2 class="referencement-title">Référencement</h2>
-            <span class="underline"></span>
-            <p>
-                Le référencement (SEO) est crucial pour améliorer la visibilité de votre entreprise sur Google et
-                attirer plus de clients. Nous optimisons les performances techniques, la structure et le contenu de
-                votre site web pour vous positionner en tête des moteurs de recherche et dynamiser votre business en
-                ligne.
-
-                <br><br><b>Nos solutions SEO clés :</b>
-            <ul>
-                <li>Optimisation technique et structurelle</li>
-                <li>Contenu stratégique pour les moteurs de recherche</li>
-                <li>Résultats concrets pour une meilleure visibilité</li>
-            </ul>
-            </p>
-            <a href="#Formulaire" class="btn btn-primary">Je booste ma visibilité →</a>
+<section class="section section-tint" id="offres">
+  <div class="wrap offers">
+    <h2>Trois façons de vous aider</h2>
+    <div class="offers-list">
+      <div class="offer" id="Web">
+        <h3>Site web</h3>
+        <div>
+          <p>Vitrine, landing page ou e‑commerce, conçu sur mesure et pensé pour le mobile.</p>
+          <a href="#Formulaire">Je crée mon site</a>
         </div>
-        <div class="referencement-image fade-in">
-            <img src="{{ site.baseurl }}/custom-assets/referencement-explication.webp"
-                alt="Illustration des techniques de référencement SEO - Optimisation pour les moteurs de recherche"
-                loading="lazy">
+      </div>
+      <div class="offer" id="SEO">
+        <h3>Référencement</h3>
+        <div>
+          <p>Technique, structure et contenu retravaillés pour que vos clients vous trouvent sur Google.</p>
+          <a href="#Formulaire">Je booste ma visibilité</a>
         </div>
+      </div>
+      <div class="offer" id="CRM">
+        <h3>Relation client</h3>
+        <div>
+          <p>Un CRM choisi et installé pour vous, avec les tâches répétitives automatisées.</p>
+          <a href="#Formulaire">J’optimise mon suivi</a>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
-
-<section class="coupure-section" style="overflow: hidden;">
-    <div class="coupure-tache-droite">
-        <img src="{{ site.baseurl }}/custom-assets/coupure-tache-droite.svg" alt="tache de fond" loading="lazy">
+<section class="section" id="nos-clients">
+  <div class="wrap">
+    <h2>Ils en parlent</h2>
+    <div class="quotes">
+      <figure>
+        <blockquote>« Nous avons fait confiance à Coedo pour le site web de notre club, et le rendu final est parfait ! »</blockquote>
+        <figcaption><img src="{{ site.baseurl }}/custom-assets/AUC.webp" width="56" height="56" loading="lazy" alt=""><span><strong>Yannick B.</strong>Coach MMA</span></figcaption>
+      </figure>
+      <figure>
+        <blockquote>« Nous avons mis en place une stratégie de communication ainsi qu’une série de posts Instagram, au top ! »</blockquote>
+        <figcaption><img src="{{ site.baseurl }}/custom-assets/Calzoneria.webp" width="56" height="56" loading="lazy" alt=""><span><strong>Antonio P.</strong>Restauration</span></figcaption>
+      </figure>
+      <figure>
+        <blockquote>« Mathis a fait preuve de belles compétences, notamment dans la création de contenus web et l’optimisation SEO. »</blockquote>
+        <figcaption><img src="{{ site.baseurl }}/custom-assets/Logo-dagoma.webp" width="56" height="56" loading="lazy" alt=""><span><strong>Adrien D.</strong>Responsable marketing</span></figcaption>
+      </figure>
     </div>
-    <div class="coupure-tache-gauche">
-        <img src="{{ site.baseurl }}/custom-assets/coupure-tache-gauche.svg" alt="tache de fond" loading="lazy">
-    </div>
-    <!-- Premier container avec le texte -->
-    <div class="content-container">
-        <p class="section-text">
-            Vous avez <span class="highlight">un projet</span>, nous
-        </p>
-    </div>
-    <!-- Deuxième container avec le texte -->
-    <div class="content-container">
-        <p class="section-text">
-            avons <span class="highlight">la solution</span>.
-        </p>
-    </div>
-    <!-- Bouton principal -->
-    <a href="#Formulaire" class="btn-primary">On se lance →</a>
+  </div>
 </section>
 
-
-
-<section class="commentaire-section" id="nos-clients">
-    <div class="commentaire-titre">
-        <h2>Ils ont été témoins <span>de notre travail</span></h2>
+<section class="section contact" id="Formulaire">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>À votre tour, parlons de votre projet</h2>
+      <p>30 minutes pour faire le point, sans engagement.</p>
     </div>
-    <!-- Wrapper externe pour le Swiper et les flèches -->
-    <div class="swiper-container-wrapper">
-        <!-- Conteneur principal Swiper -->
-        <div class="swiper carroussel-container">
-            <div class="swiper-wrapper">
-                <!-- Slide 1 -->
-                <div class="swiper-slide">
-                    <div class="carte">
-                        <div class="commentaire-container">
-                            <img src="{{ site.baseurl }}/custom-assets/Guillement.svg" alt="Image de guillemet" class="image-guillement"
-                                loading="lazy">
-                            <p class="commentaire">
-                                Nous avons fait confiance à Coedo pour le site web de notre club, et le rendu final
-                                est parfait !
-                            </p>
-                        </div>
-                        <hr class="separateur">
-                        <div class="info-auteur">
-                            <img src="{{ site.baseurl }}/custom-assets/AUC.webp" alt="Logo club AUC Muay thai MMA Aix-en-Provence"
-                                class="image-logo" loading="lazy">
-                            <div class="details-auteur">
-                                <h3 class="nom">Yannick B.</h3>
-                                <p class="fonction">Coach MMA</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Slide 2 -->
-                <div class="swiper-slide">
-                    <div class="carte">
-                        <div class="commentaire-container">
-                            <img src="{{ site.baseurl }}/custom-assets/Guillement.svg" alt="Image de guillemet" class="image-guillement"
-                                loading="lazy">
-                            <p class="commentaire">
-                                Nous avons mis en place une stratégie de communication ainsi qu'une série de post
-                                Instagram, au top !
-                            </p>
-                        </div>
-                        <hr class="separateur">
-                        <div class="info-auteur">
-                            <img src="{{ site.baseurl }}/custom-assets/Calzoneria.webp"
-                                alt="Logo Calzoneria restauration aix en provence" class="image-logo" loading="lazy">
-                            <div class="details-auteur">
-                                <h3 class="nom">Antonio P.</h3>
-                                <p class="fonction">Restauration</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                        <!-- Slide 3 -->
-                        <div class="swiper-slide">
-                            <div class="carte">
-                                <div class="commentaire-container">
-                                    <img src="{{ site.baseurl }}/custom-assets/Guillement.svg" alt="Image de guillemet" class="image-guillement"
-                                        loading="lazy">
-                                    <p class="commentaire">
-                                        Mathis a fait preuve de belles compétences, notamment dans la création de contenus web et l'optimisation SEO.
-                                    </p>
-                                </div>
-                                <hr class="separateur">
-                                <div class="info-auteur">
-                                    <img src="{{ site.baseurl }}/custom-assets/Logo-dagoma.webp"
-                                        alt="Logo Dagoma industrie lille" class="image-logo" loading="lazy">
-                                    <div class="details-auteur">
-                                        <h3 class="nom">Adrien D.</h3>
-                                        <p class="fonction">Responsable marketing</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-        <!-- Boutons de navigation placés en dehors du conteneur Swiper -->
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-button-next"></div>
-        <!-- Pagination -->
-        <div class="swiper-pagination"></div>
-    </div>
-</section>
-
-
-
-<section class="contact-section" style="overflow: hidden;" id="Formulaire">
-    <div class="container">
-        <h2 class="contact-title">À votre tour, parlons de votre projet.</h2>
-        <form action="https://formspree.io/f/mvgkolqg" method="POST" class="contact-form">
-            <div class="form-group row">
-                <input type="text" name="prenom" placeholder="Prénom" required>
-                <input type="text" name="nom" placeholder="Nom" required>
-            </div>
-            <input type="email" name="email" placeholder="Email" required>
-            <input type="tel" name="telephone" placeholder="Numéro de téléphone" required>
-            <input type="text" name="objet" placeholder="Objet" required>
-            <textarea name="message" placeholder="Message" rows="5" required></textarea>
-            <button type="submit" class="btn btn-primary">Envoyer</button>
-        </form>
-    </div>
+    <form action="https://formspree.io/f/mvgkolqg" method="POST" class="contact-form">
+      <div class="field"><label for="prenom">Prénom</label><input id="prenom" type="text" name="prenom" autocomplete="given-name" required></div>
+      <div class="field"><label for="email">E‑mail</label><input id="email" type="email" name="email" autocomplete="email" required></div>
+      <div class="field field-full"><label for="message">Votre projet</label><textarea id="message" name="message" rows="5" required></textarea></div>
+      <button type="submit" class="cta cta-accent">Envoyer</button>
+    </form>
+  </div>
 </section>
