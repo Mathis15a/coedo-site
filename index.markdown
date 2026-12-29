@@ -26,10 +26,6 @@ custom_css: /custom-assets/css/custom.css
           <img class="show-mobile" src="{{ site.baseurl }}/custom-assets/realisation-auc-mobile.webp" width="390" height="663" loading="lazy" alt="">
         </a>
       </div>
-      <div class="show-tabs" role="group" aria-label="Choisir le site affiché">
-        <button type="button" aria-pressed="true" data-site="site-rebornes">ReBornes</button>
-        <button type="button" aria-pressed="false" data-site="site-auc">AUC Muay Thaï &amp; MMA</button>
-      </div>
     </div>
   </div>
 </section>
@@ -123,19 +119,21 @@ custom_css: /custom-assets/css/custom.css
 
 <script>
   (function () {
+    // Les sites se succèdent en fondu. Pause au survol, au focus ou si l'appareil réduit les animations.
     const show = document.querySelector('.show');
-    const tabs = [...show.querySelectorAll('.show-tabs button')];
-    let timer;
-    const select = (tab) => tabs.forEach((t) => {
-      t.setAttribute('aria-pressed', t === tab);
-      document.getElementById(t.dataset.site).classList.toggle('on', t === tab);
-    });
-    const stop = () => clearInterval(timer);
-    // Défilement automatique, arrêté dès que le visiteur interagit
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      timer = setInterval(() => select(tabs[(tabs.findIndex((t) => t.getAttribute('aria-pressed') === 'true') + 1) % tabs.length]), 5000);
-    }
-    tabs.forEach((t) => t.addEventListener('click', () => { stop(); select(t); }));
-    ['pointerenter', 'focusin'].forEach((e) => show.addEventListener(e, stop));
+    const slides = [...show.querySelectorAll('.show-slide')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let paused = false;
+    setInterval(() => {
+      if (paused || calm.matches) return;
+      slides[current].classList.remove('on');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('on');
+    }, 6000);
+    show.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paused = true; });
+    show.addEventListener('pointerleave', () => { paused = false; });
+    show.addEventListener('focusin', () => { paused = true; });
+    show.addEventListener('focusout', () => { paused = false; });
   })();
 </script>
