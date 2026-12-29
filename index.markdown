@@ -15,9 +15,22 @@ custom_css: /custom-assets/css/custom.css
         <a href="#realisations" class="cta cta-outline">Voir les réalisations</a>
       </div>
     </div>
-    <a class="hero-visual" href="https://rebornes.fr/" target="_blank" rel="noopener">
-      <img src="{{ site.baseurl }}/custom-assets/realisation-rebornes.webp" srcset="{{ site.baseurl }}/custom-assets/realisation-rebornes-800.webp 800w, {{ site.baseurl }}/custom-assets/realisation-rebornes.webp 1920w" sizes="(max-width: 900px) 92vw, 600px" width="1920" height="1200" fetchpriority="high" alt="Page d’accueil du site ReBornes, réalisé par Coedo">
-    </a>
+    <div class="show">
+      <div class="show-stage">
+        <a class="show-slide on" id="site-rebornes" href="https://rebornes.fr/" target="_blank" rel="noopener" aria-label="Voir le site ReBornes">
+          <img class="show-desktop" src="{{ site.baseurl }}/custom-assets/realisation-rebornes.webp" srcset="{{ site.baseurl }}/custom-assets/realisation-rebornes-800.webp 800w, {{ site.baseurl }}/custom-assets/realisation-rebornes.webp 1920w" sizes="(max-width: 900px) 88vw, 560px" width="1920" height="1200" fetchpriority="high" alt="Page d’accueil du site ReBornes">
+          <img class="show-mobile" src="{{ site.baseurl }}/custom-assets/realisation-rebornes-mobile.webp" width="390" height="663" alt="">
+        </a>
+        <a class="show-slide" id="site-auc" href="https://www.aucmuaythaimma.fr/" target="_blank" rel="noopener" aria-label="Voir le site AUC Muay Thaï &amp; MMA">
+          <img class="show-desktop" src="{{ site.baseurl }}/custom-assets/realisation-auc.webp" srcset="{{ site.baseurl }}/custom-assets/realisation-auc-800.webp 800w, {{ site.baseurl }}/custom-assets/realisation-auc.webp 1920w" sizes="(max-width: 900px) 88vw, 560px" width="1920" height="1200" loading="lazy" alt="Page d’accueil du site de l’AUC Muay Thaï et MMA">
+          <img class="show-mobile" src="{{ site.baseurl }}/custom-assets/realisation-auc-mobile.webp" width="390" height="663" loading="lazy" alt="">
+        </a>
+      </div>
+      <div class="show-tabs" role="group" aria-label="Choisir le site affiché">
+        <button type="button" aria-pressed="true" data-site="site-rebornes">ReBornes</button>
+        <button type="button" aria-pressed="false" data-site="site-auc">AUC Muay Thaï &amp; MMA</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -107,3 +120,22 @@ custom_css: /custom-assets/css/custom.css
     </form>
   </div>
 </section>
+
+<script>
+  (function () {
+    const show = document.querySelector('.show');
+    const tabs = [...show.querySelectorAll('.show-tabs button')];
+    let timer;
+    const select = (tab) => tabs.forEach((t) => {
+      t.setAttribute('aria-pressed', t === tab);
+      document.getElementById(t.dataset.site).classList.toggle('on', t === tab);
+    });
+    const stop = () => clearInterval(timer);
+    // Défilement automatique, arrêté dès que le visiteur interagit
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(() => select(tabs[(tabs.findIndex((t) => t.getAttribute('aria-pressed') === 'true') + 1) % tabs.length]), 5000);
+    }
+    tabs.forEach((t) => t.addEventListener('click', () => { stop(); select(t); }));
+    ['pointerenter', 'focusin'].forEach((e) => show.addEventListener(e, stop));
+  })();
+</script>

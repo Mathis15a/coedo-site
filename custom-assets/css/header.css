@@ -1,126 +1,52 @@
-/* Navbar Fixe */
-.navbar-fixed {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    z-index: 99999;
-    background-color: #043873;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
+/* En-tête du site */
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; background: #043873; border-bottom: 1px solid rgba(255, 255, 255, .16); color: #fff; font-family: 'DM Sans', sans-serif; }
+.bar { box-sizing: border-box; max-width: 1200px; height: 76px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
+.bar-logo { flex: none; margin-right: 20px; }
+.bar-logo img { display: block; width: 128px; height: auto; }
 
-.navbar-fixed.scrolled {
-    background-color: rgba(4, 56, 115, 0.95);
-    backdrop-filter: blur(10px);
-    padding: 10px 0;
-}
+.bar-nav { flex: 1; display: flex; align-items: center; gap: 32px; }
+.bar-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: #fff; font: 500 1.0625rem/1.4 'DM Sans', sans-serif; text-decoration: none; white-space: nowrap; }
+.bar-link:hover { color: #A9CFFC; }
+.bar-offers-btn svg { margin-left: 8px; transition: transform .2s ease; }
+.open > .bar-offers-btn svg { transform: rotate(180deg); }
 
-.navbar .btn {
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    font-size: var(--font-size-base);
-    color: white !important;
-    /* Le texte reste blanc */
-    text-decoration: none;
-    /* Pas de soulignement par défaut */
-    padding: 10px;
-    /* Maintient un espacement confortable autour des textes */
-    display: inline-flex;
-    /* Permet un alignement interne flexible */
-    align-items: center;
-    /* Aligne verticalement le texte */
-    justify-content: center;
-    /* Centre le texte horizontalement */
-    position: relative;
-    /* Nécessaire pour le positionnement du soulignement */
-    overflow: hidden;
-    /* Assure que les éléments internes ne débordent pas */
-    transition: color 0.3s ease;
-    /* Animation fluide */
-    line-height: var(--line-height-base);
-}
+.bar-tel { display: inline-flex; align-items: center; min-height: 48px; color: #fff; font-size: 1.0625rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.bar-tel:hover { color: #A9CFFC; }
+.bar-tel svg { display: none; }
+.bar-cta { min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #fff; color: #043873; font: 600 1.0625rem/1.4 'DM Sans', sans-serif; white-space: nowrap; transition: background-color .2s ease; }
+.bar-cta:hover { background: #D5E3F5; }
+.bar-cta-menu, .bar-burger { display: none; }
 
-/* Soulignement limité au texte */
-.navbar .link-btn::after {
-    content: '';
-    /* Ajoute un élément après le texte */
-    display: block;
-    /* Affiche le soulignement comme un bloc */
-    position: absolute;
-    /* Positionné par rapport au texte */
-    bottom: 0;
-    /* Aligne le soulignement en bas du texte */
-    left: 0;
-    /* Commence exactement à gauche du texte */
-    width: 0;
-    /* Largeur initiale, n'inclut pas le padding */
-    height: 2px;
-    /* Épaisseur du trait */
-    background-color: #4F9CF9;
-    /* Couleur du soulignement */
-    transition: width 0.3s ease;
-    /* Animation fluide pour le soulignement */
-    z-index: 1;
-    /* Assure que le soulignement est visible */
-}
+/* Volet des offres */
+.bar-panel { position: absolute; top: 100%; left: 0; right: 0; background: #043873; border-top: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 24px 40px rgba(0, 16, 40, .35); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+.bar-offers.open .bar-panel { visibility: visible; opacity: 1; transform: none; }
+.bar-panel-in { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.bar-panel a { padding: 20px 24px; border-radius: 12px; background: #14488A; color: #fff; text-decoration: none; transition: background-color .2s ease; }
+.bar-panel a:hover { background: #1F59A3; }
+.bar-panel strong { display: block; margin-bottom: 4px; font-size: 1.25rem; }
+.bar-panel span { font-size: 1rem; line-height: 1.45; color: #D5E3F5; }
 
-/* Animation au survol */
-.navbar .link-btn:hover::after {
-    width: 100%;
-    /* Le trait s'étend uniquement sur la largeur du texte */
-}
+@media (max-width: 900px) {
+  .bar { height: 68px; padding: 0 12px 0 24px; gap: 4px; }
+  .bar-logo { margin-right: auto; }
+  .bar-logo img { width: 112px; }
+  .bar-cta-top, .bar-tel span { display: none; }
+  .bar-tel, .bar-burger { width: 48px; height: 48px; justify-content: center; }
+  .bar-tel svg { display: block; }
+  .bar-burger { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0; border: 0; background: none; }
+  .bar-burger span { width: 22px; height: 2.5px; border-radius: 2px; background: #fff; transition: transform .2s ease, opacity .2s ease; }
+  .open .bar-burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .open .bar-burger span:nth-child(2) { opacity: 0; }
+  .open .bar-burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
-/* Conserve la couleur du texte au survol */
-.navbar .link-btn:hover {
-    color: white !important;
-    /* Pas de changement de couleur */
+  .bar-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; box-sizing: border-box; height: calc(100vh - 69px); height: calc(100dvh - 69px); overflow-y: auto; padding: 8px 24px 28px; flex-direction: column; align-items: stretch; gap: 0; background: #043873; border-top: 1px solid rgba(255, 255, 255, .16); }
+  .site-header.open .bar-nav { display: flex; }
+  .bar-link { width: 100%; min-height: 64px; justify-content: space-between; border-bottom: 1px solid #2C5A90; font-size: 1.375rem; font-weight: 600; }
+  .bar-panel { position: static; display: none; border: 0; box-shadow: none; transform: none; transition: none; }
+  .bar-offers.open .bar-panel { display: block; }
+  .bar-panel-in { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 0; }
+  .bar-panel a { padding: 14px 18px; }
+  .bar-panel strong { font-size: 1.125rem; margin-bottom: 2px; }
+  .bar-cta-menu { display: block; min-height: 54px; margin-top: 24px; font-size: 1.125rem; flex: none; }
 }
-
-/* Bouton spécial pour "Prendre rendez-vous" */
-.navbar .special-btn {
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    font-size: var(--font-size-base);
-    background-color: white;
-    border-radius: 8px;
-    color: #043873 !important;
-    padding: 8px 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    line-height: var(--line-height-base);
-}
-
-.navbar .special-btn:hover {
-    background-color: #4F9CF9;
-    color: white !important;
-    transform: scale(1.05);
-}
-
-/* Style du menu burger */
-.navbar-toggler {
-    border-color: white;
-}
-
-.navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
-
-/* Aligné sur la largeur du contenu */
-.navbar .container-xl {
-    max-width: 1200px;
-    padding: 0 24px;
-}
-
-.header-logo img {
-    margin-left: -5px;
-}
-
-.navbar .special-btn {
-    margin-right: 0 !important;
-}
+@media (prefers-reduced-motion: reduce) { .bar-panel, .bar-offers-btn svg, .bar-burger span { transition: none; } }
