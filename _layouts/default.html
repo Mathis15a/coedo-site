@@ -44,14 +44,11 @@
 
   <!-- 9. Ressources externes -->
   <!-- Google Fonts -->
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" as="style"
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" as="style"
     onload="this.rel='stylesheet'">
 
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Swiper -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
   <!-- 10. Feuilles de style personnalisées -->
   <link rel="stylesheet" href="{{ site.baseurl }}/custom-assets/css/header.css">
@@ -63,8 +60,6 @@
   <link rel="stylesheet" href="/assets/css/main.css">
   {% endif %}
   <!-- <link rel="stylesheet" href="/assets/main.css"> -->
-  <link rel="preload" fetchpriority="high" as="image" href="{{ site.baseurl }}/custom-assets/waves.webp"
-    type="image/webp">
 
   <!-- 11. Favicon (format moderne recommandé) AJOUTER UN FAVICON QUAND LOGO PRET -->
   <link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/custom-assets/favicon-32x32.png">
@@ -76,10 +71,6 @@
   <link rel="manifest" href="{{ site.baseurl }}/custom-assets/site.webmanifest">
   <meta name="theme-color" content="#043873">
   <link rel="mask-icon" href="{{ site.baseurl }}/custom-assets/Safari pinned tab.svg" color="#043873">
-
-  <!-- 13. Chargement waves  -->
-  <link rel="preload" fetchpriority="high" href="{{ site.baseurl }}/custom-assets/waves.webp" as="image">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- 14. Chargement axeptio -->
   <script>
@@ -186,127 +177,6 @@
   {% include footer.html %}
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
-      const elementsToObserve = document.querySelectorAll(
-        ".referencement-content, .referencement-image, .relation-client-content, .relation-client-image, .site-web-content, .site-web-image"
-      );
-
-      // Intersection Observer pour détecter la visibilité
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("fade-in"); // Ajoute l'animation si visible
-            } else {
-              entry.target.classList.remove("fade-in"); // Supprime si hors du viewport
-            }
-          });
-        },
-        { threshold: 0.1 } // Déclenche quand 10% de l'élément est visible
-      );
-
-      // Observez chaque élément cible
-      elementsToObserve.forEach((element) => {
-        observer.observe(element);
-      });
-    });
-
-  </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script>
-    const swiper = new Swiper('.carroussel-container', {
-      loop: true,
-      grabCursor: true,
-      spaceBetween: 30,
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-        dynamicBullets: true,
-      },
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
-      breakpoints: {
-        0: {
-          slidesPerView: 1,
-        },
-        620: {
-          slidesPerView: 2,
-        },
-        1024: {
-          slidesPerView: 3,
-        },
-      },
-    });
-  </script>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const phrases = document.querySelectorAll('.phrase-block');
-      let currentIndex = 0;
-
-      function activatePhrase(index) {
-        phrases.forEach(phrase => phrase.classList.remove('active'));
-        phrases[index].classList.add('active');
-
-        // Calcule la durée totale basée sur le nombre de mots
-        const wordCount = phrases[index].querySelectorAll('.word').length;
-        const totalDuration = 3000 + (wordCount * 150);
-
-        // Planifie la prochaine rotation
-        setTimeout(() => {
-          currentIndex = (currentIndex + 1) % phrases.length;
-          activatePhrase(currentIndex);
-        }, totalDuration);
-      }
-
-      // Démarre l'animation
-      activatePhrase(0);
-    });
-  </script>
-
-  <script type="text/javascript">
-    (function (C, A, L) {
-      let p = function (a, ar) { a.q.push(ar); };
-      let d = C.document;
-      C.Cal = C.Cal || function () {
-        let cal = C.Cal;
-        let ar = arguments;
-        if (!cal.loaded) {
-          cal.ns = {};
-          cal.q = cal.q || [];
-          d.head.appendChild(d.createElement("script")).src = A;
-          cal.loaded = true;
-        }
-        if (ar[0] === L) {
-          const api = function () { p(api, arguments); };
-          const namespace = ar[1];
-          api.q = api.q || [];
-          if (typeof namespace === "string") {
-            cal.ns[namespace] = cal.ns[namespace] || api;
-            p(cal.ns[namespace], ar);
-            p(cal, ["initNamespace", namespace]);
-          } else p(cal, ar);
-          return;
-        }
-        p(cal, ar);
-      };
-    })(window, "https://app.cal.com/embed/embed.js", "init");
-
-    Cal("init", "30min", { origin: "https://cal.com" });
-
-    Cal.ns["30min"]("ui", {
-      "cssVarsPerTheme": {
-        "light": { "cal-brand": "#043873" },
-        "dark": { "cal-brand": "#fafafa" }
-      },
-      "hideEventTypeDetails": false,
-      "layout": "month_view"
-    });
-  </script>
 
 </body>
 
