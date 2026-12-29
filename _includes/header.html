@@ -1,4 +1,4 @@
-<header class="header-section" style="overflow: hidden;" role="banner">
+<header class="site-header" role="banner">
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
             w[l] = w[l] || []; w[l].push({
@@ -20,35 +20,47 @@
     </script>
 
     <!-- End Google tag (gtag.js) -->
-    <nav class="navbar navbar-expand-lg navbar-fixed" style="background-color: #043873; padding: 10px 0;">
-        <div class="container-xl">
-            <!-- Logo ou nom du site à gauche -->
-            <div class="header-logo">
-                <a href="{{ site.baseurl }}/">
-                    <img src="{{ site.baseurl }}/custom-assets/Coedo logo sans fond 100x40px.png" alt="Coedo Logo"
-                        loading="lazy">
-                </a>
-            </div>
-            <!-- Bouton pour les petits écrans -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" style="color: #FFFFFF;"></span>
-            </button>
-            <!-- Liens de navigation -->
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <div class="navbar-nav ms-auto d-flex align-items-center">
-                    <a href="{{ site.baseurl }}/" class="btn btn-link mx-2 link-btn">Accueil</a>
-                    <a href="{{ site.baseurl }}/blog/" class="btn btn-link mx-2 link-btn">Blog</a>
-                    <a href="{{ site.baseurl }}/#realisations" class="btn btn-link mx-2 link-btn">Réalisations</a>
-                    <a href="{{ site.baseurl }}/#Web" class="btn btn-link mx-2 link-btn">Offres</a>
-                    <!-- Bouton spécial pour "Prendre rendez-vous" -->
-                    <button class="btn btn-primary mx-2 special-btn" data-cal-link="mathis-digital/30min"
-                        data-cal-namespace="30min" data-cal-config='{"layout":"month_view","theme":"auto"}'
-                        aria-label="Ouvrir le calendrier de prise de rendez-vous" role="button" id="calButton">
-                        Audit gratuit
-                    </button>
+    <div class="bar">
+        <a class="bar-logo" href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/custom-assets/logo-coedo-entete.webp" width="332" height="72" alt="Coedo, accueil"></a>
+
+        <nav class="bar-nav" id="menu" aria-label="Menu principal">
+            <div class="bar-offers">
+                <button type="button" class="bar-link bar-offers-btn" aria-expanded="false" aria-controls="menu-offres">Offres<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="bar-panel" id="menu-offres">
+                    <div class="bar-panel-in">
+                        <a href="{{ site.baseurl }}/#Web"><strong>Site web</strong><span>Vitrine, landing page ou e‑commerce</span></a>
+                        <a href="{{ site.baseurl }}/#SEO"><strong>Référencement</strong><span>Être trouvé sur Google</span></a>
+                        <a href="{{ site.baseurl }}/#CRM"><strong>Relation client</strong><span>Un CRM choisi et installé pour vous</span></a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </nav>
+            <a class="bar-link" href="{{ site.baseurl }}/#realisations">Réalisations</a>
+            <a class="bar-link" href="{{ site.baseurl }}/blog/">Blog</a>
+            <button type="button" class="bar-cta bar-cta-menu" data-cal-link="mathis-digital/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","theme":"auto"}'>Audit gratuit</button>
+        </nav>
+
+        <a class="bar-tel" href="tel:+33687370676" aria-label="Appeler le 06 87 37 06 76"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6.5 3.500h3l1.500 4.500-2 1.500a12 12 0 0 0 5.500 5.500l1.500-2 4.500 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>06 87 37 06 76</span></a>
+        <button type="button" class="bar-cta bar-cta-top" data-cal-link="mathis-digital/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","theme":"auto"}'>Audit gratuit</button>
+        <button type="button" class="bar-burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
 </header>
+<script>
+    (function () {
+        const header = document.querySelector('.site-header');
+        const burger = header.querySelector('.bar-burger');
+        const offers = header.querySelector('.bar-offers');
+        const offersBtn = header.querySelector('.bar-offers-btn');
+        const setOffers = (open) => { offers.classList.toggle('open', open); offersBtn.setAttribute('aria-expanded', open); };
+        const setMenu = (open) => { header.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+
+        offersBtn.addEventListener('click', () => setOffers(!offers.classList.contains('open')));
+        burger.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+        document.addEventListener('click', (e) => { if (!offers.contains(e.target)) setOffers(false); });
+        header.querySelector('.bar-nav').addEventListener('click', (e) => { if (e.target.closest('a, .bar-cta')) { setOffers(false); setMenu(false); } });
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (offers.classList.contains('open')) { setOffers(false); offersBtn.focus(); }
+            if (header.classList.contains('open')) { setMenu(false); burger.focus(); }
+        });
+    })();
+</script>
