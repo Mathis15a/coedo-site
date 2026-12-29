@@ -41,7 +41,7 @@ custom_css: /custom-assets/css/custom.css
       <a class="work" href="https://rebornes.fr/" target="_blank" rel="noopener">
         <div class="work-frame"><img src="{{ site.baseurl }}/custom-assets/realisation-rebornes-800.webp" width="800" height="500" loading="lazy" alt=""></div>
         <h3>ReBornes</h3>
-        <p>Site et simulateur d’aides, notre propre entreprise</p>
+        <p>Site et simulateur d’aides pour bornes de recharge</p>
       </a>
       <a class="work" href="{{ site.baseurl }}{% for p in site.posts %}{% if p.url contains 'cas-client-AUC' %}{{ p.url | uri_escape }}{% endif %}{% endfor %}">
         <div class="work-frame"><img src="{{ site.baseurl }}/custom-assets/realisation-auc-800.webp" width="800" height="500" loading="lazy" alt=""></div>
