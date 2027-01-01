@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Page d'acceuil"
+title: "Coedo | Création de sites web, SEO et CRM à Aix-en-Provence"
+description: "Création de sites web, référencement et CRM pour les entreprises d’Aix-en-Provence et d’ailleurs. Réservez un audit gratuit de 30 minutes."
 permalink: /
 custom_css: /custom-assets/css/custom.css
 ---
@@ -61,7 +62,7 @@ custom_css: /custom-assets/css/custom.css
         <h3>Site web</h3>
         <div>
           <p>Vitrine, landing page ou e‑commerce, conçu sur mesure et pensé pour le mobile.</p>
-          <a href="#Formulaire">Je crée mon site</a>
+          <a href="/creation-site-web-aix-en-provence/">Voir la création de site web</a>
         </div>
       </div>
       <div class="offer" id="SEO">

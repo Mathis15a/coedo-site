@@ -1,16 +1,12 @@
 ---
 layout: null
+sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <!-- Page d'accueil -->
-    <url>
-        <loc>{{ site.url }}{{ site.baseurl }}/</loc>
-    </url>
-
     <!-- Pages -->
     {% for page in site.pages %}
-    {% if page.sitemap != false %}
+    {% assign ext = page.url | slice: -4, 4 %}{% if page.sitemap != false and ext != '.xml' %}
     <url>
         <loc>{{ site.url }}{{ site.baseurl }}{{ page.url | replace: 'index.html', '' }}</loc>
     </url>
