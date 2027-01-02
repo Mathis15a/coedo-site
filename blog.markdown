@@ -1,6 +1,7 @@
 ---
 layout: blog
 title: Blog
+description: "Conseils et études de cas sur la création de site web, le référencement et la relation client, par Coedo à Aix-en-Provence."
 permalink: /blog/
 ---
 

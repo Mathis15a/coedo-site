@@ -1,5 +1,6 @@
 ---
 layout: post
+description: "Comment Coedo a créé le site web de l’AUC Muay Thai & MMA à Aix-en-Provence : maquette, WordPress, référencement local et premiers résultats."
 title: "Cas client - Création du site web du club AUC Muay Thai & MMA"
 date: 2024-03-18
 author: "Mathis de Coedo"

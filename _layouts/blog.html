@@ -12,7 +12,7 @@
 
   <!-- 3. Métadonnées de base -->
   <meta name="description"
-    content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+    content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description | strip | escape }}{% endif %}">
   <meta name="keywords"
     content="SEO, référencement naturel, création site web, marketing digital, CRM, solutions e-commerce, relation client">
   <meta name="author" content="Coedo">
@@ -29,7 +29,7 @@
   <!-- 5. Open Graph (Facebook/LinkedIn) -->
   <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
   <meta property="og:description"
-    content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+    content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description | strip | escape }}{% endif %}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
   <meta name="image" property="og:image" content="https://www.coedo.fr/custom-assets/Logo-Coedo-base-bleu.webp">
@@ -59,8 +59,6 @@
   <link rel="stylesheet" href="{{ site.baseurl }}/custom-assets/css/header.css">
   <link rel="stylesheet" href="{{ site.baseurl }}/custom-assets/css/footer.css">
   <!-- <link rel="stylesheet" href="/assets/main.css"> -->
-  <link rel="preload" fetchpriority="high" as="image" href="{{ site.baseurl }}/custom-assets/waves.webp"
-    type="image/webp">
 
   <!-- 11. Favicon (format moderne recommandé) AJOUTER UN FAVICON QUAND LOGO PRET -->
   <link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/custom-assets/favicon-32x32.png">
@@ -73,8 +71,6 @@
   <meta name="theme-color" content="#043873">
   <link rel="mask-icon" href="{{ site.baseurl }}/custom-assets/Safari pinned tab.svg" color="#043873">
 
-  <!-- 13. Chargement waves  -->
-  <link rel="preload" fetchpriority="high" href="{{ site.baseurl }}/custom-assets/waves.webp" as="image">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- 14. Chargement axeptio -->

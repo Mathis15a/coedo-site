@@ -1,5 +1,8 @@
 ---
 layout: default
+title: "Page introuvable | Coedo"
+noindex: true
+sitemap: false
 permalink: /404.html
 custom_css: /custom-assets/css/ntfound.css
 ---

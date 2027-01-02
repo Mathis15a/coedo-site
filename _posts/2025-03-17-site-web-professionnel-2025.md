@@ -1,5 +1,6 @@
 ---
 layout: post
+description: "Visibilité, crédibilité, nouveaux clients : pourquoi un site web professionnel est devenu indispensable pour les entrepreneurs, artisans, commerçants et PME."
 title: "L'importance d'avoir un site web professionnel en 2025"
 date: 2025-03-17
 author: "Mathis de Coedo"
